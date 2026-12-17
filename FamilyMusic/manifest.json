@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Детский режим для Яндекс Музыки",
+  "version": "1.6.1",
+  "description": "Выключает звук перед пропуском треков с пометками 18+, E и «Не для детей». Возвращает звук на следующем треке без этих пометок.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://music.yandex.ru/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_title": "Детский режим",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.yandex.ru/*"
+      ],
+      "js": [
+        "audio.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://music.yandex.ru/*"
+      ],
+      "js": [
+        "panel-template.js",
+        "popup.js",
+        "player.js",
+        "playlist.js",
+        "filter.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Детский режим</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header><img src="icon48.png" width="38" height="38" alt=""><div>
+    <div class="brand">Яндекс Музыка</div><h1>Детский режим</h1>
+  </div>
+  <label><input id="toggle" type="checkbox" role="switch" aria-label="Детский режим" disabled><span></span></label>
+  </header>
+  <div class="tools">
+    <button id="pin" aria-pressed="false" type="button">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-1 7 4 4v1H5v-1l4-4zM12 15v6"/></svg>
+      <em>Закрепить в плеере</em>
+    </button>
+    <button id="theme" type="button" title="Сменить тему" aria-label="Тёмная тема">☀</button>
+    <button id="compact" type="button" title="Компактный вид" aria-label="Компактный вид">↙</button>
+    <button id="hide" type="button" aria-label="Свернуть панель" title="Свернуть панель" hidden>×</button>
+  </div>
+  <main>
+    <strong id="state" role="status">Проверяем плеер…</strong>
+    <p id="detail"></p>
+  </main>
+  <section id="now" hidden><h2>Сейчас в плеере</h2><div id="current"></div></section>
+  <section id="history" hidden><h2>Недавно пропущены</h2><div id="recent"></div></section>
+  <details id="exceptions">
+    <summary>Исключения <b id="total">0</b></summary>
+    <p>Эти треки будут играть даже с пометкой 18+.</p>
+    <form>
+      <input id="url" type="text" autocomplete="off" placeholder="Ссылка на трек Яндекс Музыки" aria-label="Ссылка на трек Яндекс Музыки" required>
+      <button type="submit">Добавить</button>
+    </form>
+    <div id="list"></div>
+  </details>
+  <details id="blocked">
+    <summary>Заблокированы <b id="blockedTotal">0</b></summary>
+    <p>Эти песни пропускаются даже без пометки 18+, пока включён детский режим.</p>
+    <div id="blockedList"></div>
+  </details>
+  <p id="feedback" role="status"></p>
+  <footer>Фильтр по пометкам <b>18+</b>, <b>E</b> и <b>!</b></footer>
+</body>
+</html>
